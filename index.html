@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KELLY LIN — 2026 S/S Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+TC:wght@300;400&family=Inter:wght@300;400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: 'Inter', 'Noto Serif TC', serif;
+    color: #2a2724;
+    background: #f4ece1;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 48px;
+    background: rgba(244,236,225,0.85);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  .nav .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; letter-spacing: 6px; font-weight: 500;
+  }
+  .nav ul {
+    list-style: none; display: flex; gap: 38px;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .nav ul a { transition: opacity .2s; }
+  .nav ul a:hover { opacity: 0.5; }
+  .nav ul .active { border-bottom: 1px solid #2a2724; }
+
+  /* ---------- INTRO / HERO ---------- */
+  .intro {
+    position: relative;
+    padding: 140px 8% 80px;
+    background:
+      linear-gradient(180deg, #f4ece1 0%, #f4ece1 60%, #7d3535 60%, #7d3535 100%);
+  }
+  .intro-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding-bottom: 40px; border-bottom: 1px solid #cdbfae;
+  }
+  .intro-header .eyebrow {
+    font-size: 11px; letter-spacing: 4px; color: #8a7e6e; text-transform: uppercase;
+  }
+  .intro-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 6vw, 82px);
+    font-weight: 400; letter-spacing: 3px; line-height: 1;
+    margin-top: 8px;
+  }
+  .intro-header .season {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 18px; color: #5a5247;
+  }
+
+  .intro-hero {
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .ed-card {
+    position: relative;
+    background: #7d3535;
+    padding: 40px 40px 60px;
+    color: #f4ece1;
+    max-width: 520px;
+    box-shadow: 0 40px 60px rgba(0,0,0,0.15);
+  }
+  .ed-oval {
+    width: 100%; aspect-ratio: 3/4;
+    border-radius: 50% / 40%;
+    overflow: hidden; background: #1b1b1b;
+  }
+  .ed-oval img { width: 100%; height: 100%; object-fit: cover; }
+  .ed-card .quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 18px;
+    text-align: center; margin-top: 28px;
+  }
+  .ed-card h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 78px; text-align: center; line-height: 1;
+    margin: 8px 0 20px; font-weight: 400;
+  }
+  .ed-card .meta {
+    display: flex; justify-content: space-between;
+    font-size: 10px; letter-spacing: 3px;
+    border-top: 1px solid rgba(244,236,225,0.35);
+    padding-top: 20px; text-transform: uppercase;
+  }
+  .intro-text {
+    color: #f4ece1;
+    padding: 40px 20px;
+  }
+  .intro-text p {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15px; line-height: 2.1; max-width: 420px;
+  }
+  .intro-text .sign {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px; margin-top: 24px;
+  }
+
+  /* ---------- OUTFIT GRID ---------- */
+  .collection {
+    padding: 100px 6% 120px;
+    background: #f4ece1;
+  }
+  .section-title {
+    text-align: center; margin-bottom: 80px;
+  }
+  .section-title .small {
+    font-size: 11px; letter-spacing: 4px; color: #8a7e6e; text-transform: uppercase;
+  }
+  .section-title h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 48px; font-weight: 400;
+    margin-top: 8px; letter-spacing: 2px;
+  }
+  .section-title p {
+    margin-top: 16px; font-size: 13px; color: #5a5247;
+    font-family: 'Noto Serif TC', serif;
+  }
+
+  .outfits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px 36px;
+    max-width: 1160px; margin: 0 auto;
+  }
+  .outfit {
+    position: relative;
+    display: block;
+    transition: transform .35s ease;
+  }
+  .outfit:hover { transform: translateY(-6px); }
+  .outfit:nth-child(3n+1) { margin-top: 0; }
+  .outfit:nth-child(3n+2) { margin-top: 60px; }
+  .outfit:nth-child(3n+3) { margin-top: 24px; }
+
+  .polaroid {
+    background: #fff;
+    padding: 14px 14px 60px;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+    position: relative;
+  }
+  .polaroid .img-wrap {
+    width: 100%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: #efe5d7;
+  }
+  .polaroid .img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .6s ease;
+  }
+  .outfit:hover .polaroid .img-wrap img { transform: scale(1.04); }
+  .polaroid .num {
+    position: absolute; top: 22px; right: 22px;
+    background: rgba(244,236,225,0.92);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; letter-spacing: 2px;
+    padding: 4px 10px;
+    color: #2a2724;
+  }
+  .polaroid .label {
+    margin-top: 20px; text-align: center;
+  }
+  .polaroid .label .en {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 20px; letter-spacing: 1px;
+    color: #2a2724;
+  }
+  .polaroid .label .zh {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 12px; color: #5a5247; margin-top: 4px; letter-spacing: 2px;
+  }
+  .polaroid .tape {
+    position: absolute;
+    width: 80px; height: 22px;
+    background: rgba(125,53,53,0.18);
+    top: -10px; left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+  }
+  .outfit:nth-child(even) .polaroid .tape { transform: translateX(-50%) rotate(3deg); }
+
+  .script-overlay {
+    position: absolute;
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px; color: #7d3535;
+    right: -10px; bottom: 20px;
+    transform: rotate(-6deg);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .35s ease;
+  }
+  .outfit:hover .script-overlay { opacity: 1; }
+
+  /* ---------- CLOSING BAND ---------- */
+  .closing {
+    padding: 120px 8%;
+    text-align: center;
+    background: #f4ece1;
+    border-top: 1px solid #cdbfae;
+  }
+  .closing h4 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 68px; color: #7d3535; font-weight: 400;
+    margin-bottom: 24px;
+  }
+  .closing p {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 14px; color: #5a5247;
+    max-width: 520px; margin: 0 auto; line-height: 2;
+  }
+  .closing .btn {
+    display: inline-block; margin-top: 40px;
+    padding: 14px 44px;
+    border: 1px solid #2a2724;
+    font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: all .25s;
+  }
+  .closing .btn:hover { background: #2a2724; color: #f4ece1; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    text-align: center; padding: 40px 20px;
+    font-size: 11px; letter-spacing: 2px;
+    color: #8a7e6e; background: #efe5d7;
+  }
+  footer .brand-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; letter-spacing: 8px;
+    color: #2a2724; margin-bottom: 10px;
+  }
+  footer a { color: #5a5247; text-decoration: underline; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    .nav { padding: 16px 20px; }
+    .nav ul { display: none; }
+    .intro { padding: 120px 5% 40px; background:
+      linear-gradient(180deg, #f4ece1 0%, #f4ece1 72%, #7d3535 72%, #7d3535 100%); }
+    .intro-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .intro-hero { grid-template-columns: 1fr; gap: 30px; }
+    .ed-card h2 { font-size: 54px; }
+    .outfits { grid-template-columns: 1fr 1fr; gap: 24px 18px; }
+    .outfit:nth-child(3n+1),
+    .outfit:nth-child(3n+2),
+    .outfit:nth-child(3n+3) { margin-top: 0; }
+    .outfit:nth-child(even) { margin-top: 24px; }
+    .closing { padding: 80px 5%; }
+    .closing h4 { font-size: 48px; }
+  }
+  @media (max-width: 520px) {
+    .outfits { grid-template-columns: 1fr; }
+    .outfit:nth-child(even) { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="brand">KELLY LIN</div>
+  <ul>
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="https://www.facebook.com/kai.li.lin.198419" target="_blank">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- INTRO -->
+<section class="intro" id="about">
+  <div class="intro-header">
+    <div>
+      <div class="eyebrow">KELLY LIN · 2026 Collection</div>
+      <h1>The Woman Wardrobe</h1>
+    </div>
+    <div class="season">2026 &nbsp;·&nbsp; Spring / Summer</div>
+  </div>
+
+  <div class="intro-hero">
+    <div class="ed-card">
+      <div class="ed-oval">
+        <img src="600918_0.jpg" alt="editorial cover" />
+      </div>
+      <div class="quote">"Made for every mood"</div>
+      <h2>Kelly &amp; Her</h2>
+      <div class="meta">
+        <span>KELLY LIN</span>
+        <span>2026</span>
+        <span>S/S Collection</span>
+      </div>
+    </div>
+    <div class="intro-text">
+      <p>
+        從清晨通勤的俐落西裝、午後派對的蕾絲洋裝，<br/>
+        到夜色中的絲綢晚禮服 ——<br/>
+        Kelly Lin 的每一套作品，<br/>
+        都為不同時刻的妳量身而生。
+      </p>
+      <p style="margin-top: 18px; font-size:12px; letter-spacing:2px; opacity:0.8;">
+        ⟵ 點擊下方每一套服裝，查看更多細節
+      </p>
+      <div class="sign">— Kelly</div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION GRID -->
+<section class="collection" id="collection">
+  <div class="section-title">
+    <div class="small">KELLY LIN · 2026 WARDROBE</div>
+    <h3>17 outfits, 17 moods</h3>
+    <p>點擊任一張卡片，進入該套服裝的專屬頁面</p>
+  </div>
+
+  <div class="outfits">
+    <a href="outfit-01.html" class="outfit">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="num">№ 01</div>
+        <div class="img-wrap"><img src="600916_0.jpg" alt="Outfit 01" /></div>
+        <div class="label">
+          <div class="en">Grey Pinstripe Suit</div>
+          <div class="zh">灰色條紋雙排扣西裝洋裝</div>
+        </div>
+      </div>
+      <div class="script-overlay">No.1</div>
+    </a>
+
+    <a href="outfit-02.html" class="outfit">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="num">№ 02</div>
+        <div class="img-wrap"><img src="600919_0.jpg" alt="Outfit 02" /></div>
+        <div class="label">
+          <div class="en">Soft Noir Blouse</div>
+          <div class="zh">黑色絲緞排扣上衣</div>
+        </div>
+      </div>
+      <div class="script-overlay">No.2</div>
+    </a>
+
+    <a href="outfit-03.html" class="outfit">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="num">№ 03</div>
+        <div class="img-wrap"><img src="600921_0.jpg" alt="Outfit 03" /></div>
+        <div class="label">
+          <div class="en">Sheer Duster &amp; White</div>
+          <div class="zh">黑色透視長背心 × 白短裙</div>
+        </div>
+      </div>
+      <div class="script-overlay">No.3</div>
+    </a>
+
+    <a href="outfit-04.html" class="outfit">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="num">№ 04</div>
+        <div class="img-wrap"><img src="600922_0.jpg" alt="Outfit 04" /></div>
+        <div class="label">
+          <div class="en">Lace Yoke Jumpsuit</div>
+          <div class="zh">黑色蕾絲領寬褲連身裝</div>
+        </div>
+      </div>
+      <div class="script-overlay">No.4</div>
+    </a>
+
+    <a href="outfit-05.html" class="outfit">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="num">№ 05</div>
+        <div class="img-wrap"><img src="600925_0.jpg" alt="Outfit 05" /></div>
+        <div class="label">
+          <div class="en">White Lace Sundress</div>
+          <div class="zh">白色蕾絲流蘇露肩洋裝</div>
+        </div>
+      </div>
+      <div class="script-overlay">No.5</div>
+    </a>
+
+    <a href="outfit-06.html" class="outfit">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="num">№ 06</div>
+        <div class="img-wrap"><img src="600928_0.jpg" alt="Outfit 06" /></div>
+        <div class="label">
+          <div class="en">Lace Bustier Tulle</div>
+          <div class="zh">白色蕾絲紗裙洋裝</div>
+        </div>
+      </div>
+      <div class="script-overlay">No.6</div>
+    </a>
+
+    <a href="outfit-07.html" class="outfit">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="num">№ 07</div>
+        <div class="img-wrap"><img src="600930_0.jpg" alt="Outfit 07" /></div>
+        <div class="label">
+          <div class="en">One-Shoulder Blazer</div>
+          <div class="zh">黑色單肩西裝短洋裝</div>
+        </div>
+      </div>
+      <div class="script-overlay">No.7</div>
+    </a>
+
+    <a href="outfit-08.html" class="outfit">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="num">№ 08</div>
+        <div class="img-wrap"><img src="600932_0.jpg" alt="Outfit 08" /></div>
+        <div class="label">
+          <div class="en">Ruched Asymmetric</div>
+          <div class="zh">黑色單肩抓皺短洋裝</div>
+        </div>
+      </div>
+      <div class="script-overlay">No.8</div>
+    </a>
+
+    <a href="outfit-09.html" class="outfit">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="num">№ 09</div>
+        <div class="img-wrap"><img src="600933_0.jpg" alt="Outfit 09" /></div>
+        <div class="label">
+          <div class="en">Slit Gown</div>
+          <div class="zh">黑色不對稱高衩晚禮服</div>
+        </div>
+      </div>
+      <div class="script-overlay">No.9</div>
+    </a>
+
+    <a href="outfit-10.html" class="outfit">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="num">№ 10</div>
+        <div class="img-wrap"><img src="600934_0.jpg" alt="Outfit 10" /></div>
+        <div class="label">
+          <div class="en">Lace V-Neck</div>
+          <div class="zh">黑色蕾絲深V禮服</div>
+        </div>
+      </div>
+      <div class="script-overlay">No.10</div>
+    </a>
+
+    <a href="outfit-11.html" class="outfit">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="num">№ 11</div>
+        <div class="img-wrap"><img src="600935_0.jpg" alt="Outfit 11" /></div>
+        <div class="label">
+          <div class="en">Silver Embellished</div>
+          <div class="zh">黑色銀飾高衩晚禮服</div>
+        </div>
+      </div>
+      <div class="script-overlay">No.11</div>
+    </a>
+
+    <a href="outfit-12.html" class="outfit">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="num">№ 12</div>
+        <div class="img-wrap"><img src="600936_0.jpg" alt="Outfit 12" /></div>
+        <div class="label">
+          <div class="en">Lace Corset Mini</div>
+          <div class="zh">黑色蕾絲馬甲短洋裝</div>
+        </div>
+      </div>
+      <div class="script-overlay">No.12</div>
+    </a>
+
+    <a href="outfit-13.html" class="outfit">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="num">№ 13</div>
+        <div class="img-wrap"><img src="600942_0.jpg" alt="Outfit 13" /></div>
+        <div class="label">
+          <div class="en">Halter Lace Gown</div>
+          <div class="zh">黑色深V露背蕾絲長禮服</div>
+        </div>
+      </div>
+      <div class="script-overlay">No.13</div>
+    </a>
+
+    <a href="outfit-14.html" class="outfit">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="num">№ 14</div>
+        <div class="img-wrap"><img src="600941_0.jpg" alt="Outfit 14" /></div>
+        <div class="label">
+          <div class="en">Two-Tone V-Neck</div>
+          <div class="zh">灰紫色拼接深V短洋裝</div>
+        </div>
+      </div>
+      <div class="script-overlay">No.14</div>
+    </a>
+
+    <a href="outfit-15.html" class="outfit">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="num">№ 15</div>
+        <div class="img-wrap"><img src="600944_0.jpg" alt="Outfit 15" /></div>
+        <div class="label">
+          <div class="en">Blue Crochet Gown</div>
+          <div class="zh">藍蕾絲胸衣黑紗魚尾禮服</div>
+        </div>
+      </div>
+      <div class="script-overlay">No.15</div>
+    </a>
+
+    <a href="outfit-16.html" class="outfit">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="num">№ 16</div>
+        <div class="img-wrap"><img src="600947_0.jpg" alt="Outfit 16" /></div>
+        <div class="label">
+          <div class="en">Matcha Satin Ruched</div>
+          <div class="zh">抹茶綠抽皺高衩連身裙</div>
+        </div>
+      </div>
+      <div class="script-overlay">No.16</div>
+    </a>
+
+    <a href="outfit-17.html" class="outfit">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="num">№ 17</div>
+        <div class="img-wrap"><img src="600948_0.jpg" alt="Outfit 17" /></div>
+        <div class="label">
+          <div class="en">Ruby Ruffle Gown</div>
+          <div class="zh">酒紅荷葉露肩魚尾禮服</div>
+        </div>
+      </div>
+      <div class="script-overlay">No.17</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <h4>Kelly &amp; Her</h4>
+  <p>
+    每一套作品的細節與靈感<br/>
+    都收藏在各自的頁面裡，歡迎點開細細品味。<br/>
+    有興趣的款式，歡迎私訊詢問。
+  </p>
+  <a href="https://www.facebook.com/kai.li.lin.198419" class="btn" target="_blank">CONTACT ON FACEBOOK</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="brand-mark">KELLY LIN</div>
+  <div>2026 &nbsp;·&nbsp; S/S COLLECTION &nbsp;·&nbsp; DESIGN BY KELLY</div>
+  <div style="margin-top:10px;">
+    <a href="https://www.facebook.com/kai.li.lin.198419" target="_blank">facebook.com/kai.li.lin.198419</a>
+  </div>
+</footer>
+
+</body>
+</html>

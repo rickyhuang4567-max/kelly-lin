@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KELLY LIN — Lace Yoke Jumpsuit / 黑色蕾絲領寬褲連身裝</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+TC:wght@300;400&family=Inter:wght@300;400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: 'Inter', 'Noto Serif TC', serif;
+    color: #2a2724; background: #f4ece1;
+    -webkit-font-smoothing: antialiased; line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* NAV */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 48px;
+    background: rgba(244,236,225,0.85); backdrop-filter: blur(10px);
+    z-index: 100; border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  .nav .brand { font-family: 'Cormorant Garamond', serif; font-size: 22px; letter-spacing: 6px; font-weight: 500; }
+  .nav ul { list-style: none; display: flex; gap: 38px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+  .nav ul a { transition: opacity .2s; } .nav ul a:hover { opacity: 0.5; }
+
+  /* HEADER STRIP */
+  .head-strip {
+    padding: 140px 8% 40px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 1px solid #cdbfae;
+  }
+  .head-strip .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 100px; font-weight: 300; color: #cdbfae; line-height: 1;
+  }
+  .head-strip .title-block { text-align: center; }
+  .head-strip .title-block .eyebrow { font-size: 11px; letter-spacing: 4px; color: #8a7e6e; text-transform: uppercase; }
+  .head-strip .title-block h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 64px); font-weight: 400; letter-spacing: 3px;
+    margin-top: 6px; line-height: 1.1;
+  }
+  .head-strip .title-block .zh {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 14px; color: #5a5247; margin-top: 10px; letter-spacing: 3px;
+  }
+  .head-strip .side {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 18px; color: #5a5247;
+  }
+
+  /* MAIN LAYOUT: gallery + description */
+  .main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 60px;
+    padding: 70px 8% 60px;
+    align-items: start;
+  }
+
+  /* GALLERY */
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .gallery.single { grid-template-columns: 1fr; max-width: 640px; }
+  .gallery .cell {
+    position: relative;
+    background: #fff; padding: 12px 12px 16px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+    cursor: zoom-in;
+    transition: transform .3s ease;
+  }
+  .gallery .cell:hover { transform: translateY(-4px); }
+  .gallery .cell img {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover; background: #efe5d7;
+  }
+  .gallery .cell .cap {
+    margin-top: 10px; text-align: center;
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 13px; color: #5a5247; letter-spacing: 2px;
+  }
+  .gallery .cell:first-child {
+    grid-column: 1 / -1;
+  }
+  .gallery.single .cell:first-child { grid-column: auto; }
+
+  /* DESCRIPTION PANEL */
+  .desc-panel {
+    position: sticky; top: 100px;
+    background: #fff;
+    padding: 40px 36px 44px;
+    border: 1px solid #e5dccb;
+    box-shadow: 0 14px 28px rgba(0,0,0,0.05);
+  }
+  .desc-panel .eyebrow {
+    font-size: 10px; letter-spacing: 4px; color: #8a7e6e; text-transform: uppercase;
+  }
+  .desc-panel h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px; color: #7d3535; font-weight: 400;
+    margin: 6px 0 20px;
+  }
+  .desc-panel .divider {
+    width: 40px; height: 1px; background: #7d3535; margin-bottom: 24px;
+  }
+  .desc-panel .label {
+    font-size: 10px; letter-spacing: 3px; color: #8a7e6e;
+    text-transform: uppercase; margin: 22px 0 8px;
+  }
+  .desc-panel .value {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 14px; color: #2a2724;
+    white-space: pre-line; line-height: 1.9;
+    min-height: 40px;
+    padding: 6px 0; border-bottom: 1px dashed #e5dccb;
+  }
+  .desc-panel .value[contenteditable="true"]:focus {
+    outline: none; background: #fff9f0;
+    border-bottom-color: #7d3535;
+  }
+  .desc-panel .value.long { min-height: 110px; }
+
+  .edit-hint {
+    margin-top: 24px;
+    padding: 14px 16px;
+    background: #f4ece1;
+    border-left: 3px solid #7d3535;
+    font-size: 11px; letter-spacing: 1px;
+    color: #5a5247; line-height: 1.7;
+  }
+  .edit-hint code {
+    background: rgba(0,0,0,0.06); padding: 1px 5px; border-radius: 3px;
+    font-family: ui-monospace, monospace; font-size: 11px;
+  }
+  .contact-btn {
+    display: inline-block; margin-top: 24px;
+    padding: 12px 28px;
+    border: 1px solid #2a2724;
+    font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; text-align: center;
+    transition: all .25s;
+  }
+  .contact-btn:hover { background: #2a2724; color: #f4ece1; }
+
+  /* BACK BAR */
+  .back-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 40px 8% 80px;
+    border-top: 1px solid #cdbfae;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  }
+  .back-bar a { transition: opacity .2s; }
+  .back-bar a:hover { opacity: 0.55; }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed; inset: 0;
+    background: rgba(20,15,12,0.94);
+    display: none;
+    align-items: center; justify-content: center;
+    z-index: 200;
+    padding: 40px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 90vw; max-height: 90vh;
+    object-fit: contain;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  }
+  .lightbox .close {
+    position: absolute; top: 24px; right: 30px;
+    color: #f4ece1; font-size: 32px; font-weight: 300;
+    cursor: pointer; line-height: 1;
+    background: none; border: 0;
+  }
+  .lightbox .nav-btn {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: rgba(244,236,225,0.1); border: 1px solid rgba(244,236,225,0.4);
+    color: #f4ece1; width: 48px; height: 48px;
+    cursor: pointer; font-size: 22px;
+    transition: background .2s;
+  }
+  .lightbox .nav-btn:hover { background: rgba(244,236,225,0.25); }
+  .lightbox .prev { left: 30px; }
+  .lightbox .next { right: 30px; }
+  .lightbox .counter {
+    position: absolute; bottom: 24px; left: 0; right: 0;
+    text-align: center; color: #f4ece1;
+    font-size: 12px; letter-spacing: 3px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 40px 20px;
+    font-size: 11px; letter-spacing: 2px;
+    color: #8a7e6e; background: #efe5d7;
+  }
+  footer .brand-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; letter-spacing: 8px; color: #2a2724; margin-bottom: 10px;
+  }
+  footer a { color: #5a5247; text-decoration: underline; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .nav { padding: 16px 20px; }
+    .nav ul { display: none; }
+    .head-strip { flex-direction: column; gap: 14px; padding: 120px 5% 30px; }
+    .head-strip .num { font-size: 64px; }
+    .main { grid-template-columns: 1fr; padding: 40px 5% 40px; gap: 36px; }
+    .desc-panel { position: static; padding: 30px 24px; }
+    .gallery { gap: 14px; }
+    .back-bar { padding: 30px 5% 60px; flex-direction: column; gap: 14px; }
+    .lightbox .nav-btn { width: 40px; height: 40px; }
+    .lightbox .prev { left: 10px; }
+    .lightbox .next { right: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="brand">KELLY LIN</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#collection">Collection</a></li>
+    <li><a href="https://www.facebook.com/kai.li.lin.198419" target="_blank">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HEADER -->
+<section class="head-strip">
+  <div class="num">04</div>
+  <div class="title-block">
+    <div class="eyebrow">KELLY LIN · 2026 S/S</div>
+    <h1>Lace Yoke Jumpsuit</h1>
+    <div class="zh">黑色蕾絲領寬褲連身裝</div>
+  </div>
+  <div class="side">Outfit № 04</div>
+</section>
+
+<!-- MAIN -->
+<section class="main">
+  <!-- GALLERY (click any photo to enlarge) -->
+  <div class="gallery">
+    <div class="cell" onclick="openLightbox(0)">
+      <img src="600922_0.jpg" alt="Look 04 · 1" loading="lazy" />
+      <div class="cap">Look 04 · 1</div>
+    </div>
+    <div class="cell" onclick="openLightbox(1)">
+      <img src="600923_0.jpg" alt="Look 04 · 2" loading="lazy" />
+      <div class="cap">Look 04 · 2</div>
+    </div>
+  </div>
+
+  <!-- EDITABLE DESCRIPTION PANEL -->
+  <aside class="desc-panel">
+    <div class="eyebrow">Item details</div>
+    <h2>Lace Yoke Jumpsuit</h2>
+    <div class="divider"></div>
+
+    <!-- ========== 下方區域可以直接填寫 ========== -->
+
+    <div class="label">款式名稱 / Style</div>
+    <!-- EDIT HERE: 將下面這行文字改成商品名稱 -->
+    <div class="value" contenteditable="true">黑色蕾絲領寬褲連身裝</div>
+
+    <div class="label">編號 / Item No.</div>
+    <!-- EDIT HERE -->
+    <div class="value" contenteditable="true">KL-2026-04</div>
+
+    <div class="label">尺寸 / Size</div>
+    <!-- EDIT HERE: 填寫可售尺寸或測量資料 -->
+    <div class="value" contenteditable="true">請填入尺寸資料（例：S / M / L 或 胸圍 XX / 腰圍 XX）</div>
+
+    <div class="label">材質 / Fabric</div>
+    <!-- EDIT HERE -->
+    <div class="value" contenteditable="true">請填入材質資料</div>
+
+    <div class="label">價格 / Price</div>
+    <!-- EDIT HERE -->
+    <div class="value" contenteditable="true">請填入價格或註記「私訊洽詢」</div>
+
+    <div class="label">款式說明 / Description</div>
+    <!-- EDIT HERE: 這一區塊寫下這套服裝的詳細介紹、靈感、搭配建議 -->
+    <div class="value long" contenteditable="true">立領蕾絲上身 + 垂墜寬褲，一套完成俐落與優雅。</div>
+
+    <!-- ========== 以上區域結束 ========== -->
+
+    <div class="edit-hint">
+      💡 <strong>怎麼填寫？</strong><br/>
+      方法一：在瀏覽器裡直接點擊任一欄位編輯（但只會暫存在這台電腦）。<br/>
+      方法二：用文字編輯器打開這份 <code>outfit-04.html</code> 檔案，
+      搜尋 <code>EDIT HERE</code> 標記，把內容填好後存檔，再上傳到 GitHub 即可永久保存。
+    </div>
+
+    <a href="https://www.facebook.com/kai.li.lin.198419" target="_blank" class="contact-btn">私訊詢問這件</a>
+  </aside>
+</section>
+
+<!-- BACK BAR -->
+<div class="back-bar">
+  <a href="index.html">← 回到全部作品</a>
+  <a href="outfit-03.html">← Outfit № 03</a>
+  <a href="outfit-05.html">Outfit № 05 →</a>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="close" onclick="closeLightbox()">×</button>
+  <button class="nav-btn prev" onclick="navLightbox(-1)">‹</button>
+  <img id="lightbox-img" src="" alt="" />
+  <button class="nav-btn next" onclick="navLightbox(1)">›</button>
+  <div class="counter" id="lightbox-counter"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="brand-mark">KELLY LIN</div>
+  <div>2026 &nbsp;·&nbsp; S/S COLLECTION &nbsp;·&nbsp; DESIGN BY KELLY</div>
+  <div style="margin-top:10px;">
+    <a href="https://www.facebook.com/kai.li.lin.198419" target="_blank">facebook.com/kai.li.lin.198419</a>
+  </div>
+</footer>
+
+<script>
+  const IMAGES = ["600922_0.jpg", "600923_0.jpg"];
+  let currentIdx = 0;
+
+  function openLightbox(idx) {
+    currentIdx = idx;
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lightbox-img').src = IMAGES[idx];
+    document.getElementById('lightbox-counter').textContent = (idx+1) + ' / ' + IMAGES.length;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function navLightbox(delta) {
+    currentIdx = (currentIdx + delta + IMAGES.length) % IMAGES.length;
+    document.getElementById('lightbox-img').src = IMAGES[currentIdx];
+    document.getElementById('lightbox-counter').textContent = (currentIdx+1) + ' / ' + IMAGES.length;
+  }
+  document.getElementById('lightbox').addEventListener('click', (e) => {
+    if (e.target.id === 'lightbox') closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    const lb = document.getElementById('lightbox');
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft')  navLightbox(-1);
+    if (e.key === 'ArrowRight') navLightbox(1);
+  });
+
+  // Auto-save edits locally so the user's draft survives page refresh
+  const KEY = 'kelly-outfit-04';
+  document.querySelectorAll('.desc-panel .value[contenteditable]').forEach((el, i) => {
+    const k = KEY + '-' + i;
+    const saved = localStorage.getItem(k);
+    if (saved !== null && saved.trim() !== '') el.textContent = saved;
+    el.addEventListener('input', () => localStorage.setItem(k, el.textContent));
+  });
+</script>
+</body>
+</html>

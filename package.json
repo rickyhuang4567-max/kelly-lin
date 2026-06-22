@@ -1,0 +1,12 @@
+{
+  "name": "kelly-lin-wardrobe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kelly Lin — Women Collection 2026 S/S",
+  "scripts": {
+    "start": "serve -l tcp://0.0.0.0:${PORT:-3000} ."
+  },
+  "dependencies": {
+    "serve": "^14.2.4"
+  }
+}
